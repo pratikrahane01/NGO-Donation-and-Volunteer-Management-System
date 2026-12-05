@@ -7,7 +7,7 @@
             <i class="fas fa-bars"></i>
         </button>
         
-        <form action="admin_search.php" method="GET" class="search-form-container">
+        <form action="../admin/admin_search.php" method="GET" class="search-form-container">
             <div class="search-bar">
                 <input type="text" name="q" id="global-search-input" placeholder="Search campaigns, volunteers, donors...">
                 <i class="fas fa-search search-icon"></i>
@@ -21,11 +21,11 @@
             <i class="fas fa-bell"></i>
             <?php
             $notif_link = '#';
-            if ($_SESSION['role_id'] == 1) $notif_link = 'admin_notifications.php';
-            elseif ($_SESSION['role_id'] == 2) $notif_link = 'ngo_notifications.php';
-            elseif ($_SESSION['role_id'] == 3) $notif_link = 'donor_notifications.php';
-            elseif ($_SESSION['role_id'] == 4) $notif_link = 'volunteer_notifications.php';
-            elseif ($_SESSION['role_id'] == 5) $notif_link = 'coordinator_notifications.php';
+            if ($_SESSION['role_id'] == 1) $notif_link = '../admin/admin_notifications.php';
+            elseif ($_SESSION['role_id'] == 2) $notif_link = '../ngo/ngo_notifications.php';
+            elseif ($_SESSION['role_id'] == 3) $notif_link = '../donor/donor_notifications.php';
+            elseif ($_SESSION['role_id'] == 4) $notif_link = '../volunteer/volunteer_notifications.php';
+            elseif ($_SESSION['role_id'] == 5) $notif_link = '../coordinator/coordinator_notifications.php';
             ?>
             <?php
             $unreadCount = 0;
@@ -69,7 +69,7 @@
         </div>
         
         <?php if ($_SESSION['role_id'] == 1 || ($_SESSION['role_id'] ?? '') == 2): ?>
-        <a href="<?php echo ($role_id == 2) ? 'ngo' : 'admin'; ?>_inquiries.php" class="action-btn" style="text-decoration: none; color: inherit;">
+        <a href="../<?php echo ($role_id == 2) ? 'ngo/ngo' : 'admin/admin'; ?>_inquiries.php" class="action-btn" style="text-decoration: none; color: inherit;">
             <i class="fas fa-envelope"></i>
         </a>
         <?php endif; ?>
@@ -82,19 +82,19 @@
                     <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400;"><?php echo htmlspecialchars($_SESSION['email'] ?? ''); ?></div>
                 </div>
                 <?php if ($_SESSION['role_id'] == 1): ?>
-                    <a href="admin_settings.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+                    <a href="../admin/admin_settings.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
                 <?php elseif ($_SESSION['role_id'] == 2): ?>
-                    <a href="ngo_profile.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+                    <a href="../ngo/ngo_profile.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
                 <?php elseif ($_SESSION['role_id'] == 3): ?>
-                    <a href="donor_profile.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+                    <a href="../donor/donor_profile.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
                 <?php elseif ($_SESSION['role_id'] == 4): ?>
-                    <a href="volunteer_profile.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+                    <a href="../volunteer/volunteer_profile.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
                 <?php elseif ($_SESSION['role_id'] == 5): ?>
-                    <a href="coordinator_profile.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
+                    <a href="../coordinator/coordinator_profile.php" class="dropdown-item"><i class="fas fa-user-circle"></i> My Profile</a>
                 <?php endif; ?>
                 <a href="javascript:void(0)" class="dropdown-item"><i class="fas fa-cog"></i> Preferences</a>
                 <div style="height: 1px; background: rgba(0,0,0,0.05); margin: 5px 0;"></div>
-                <a href="logout.php" class="dropdown-item" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                <a href="../logout.php" class="dropdown-item" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a>
             </div>
         </div>
     </div>

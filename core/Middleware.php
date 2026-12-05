@@ -11,11 +11,11 @@ class Middleware {
      */
     public static function getDashboardUrl($roleId) {
         switch ((int)$roleId) {
-            case 1: return APP_URL . "/admin_dashboard.php";
-            case 2: return APP_URL . "/ngo_dashboard.php";
-            case 3: return APP_URL . "/donor_dashboard.php";
-            case 4: return APP_URL . "/volunteer_dashboard.php";
-            case 5: return APP_URL . "/coordinator_dashboard.php";
+            case 1: return APP_URL . "/admin/admin_dashboard.php";
+            case 2: return APP_URL . "/ngo/ngo_dashboard.php";
+            case 3: return APP_URL . "/donor/donor_dashboard.php";
+            case 4: return APP_URL . "/volunteer/volunteer_dashboard.php";
+            case 5: return APP_URL . "/coordinator/coordinator_dashboard.php";
             default: return APP_URL . "/index.php"; // Fallback
         }
     }
