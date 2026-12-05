@@ -6,7 +6,7 @@ if (!defined('APP_ROOT')) { define('APP_ROOT', dirname(__DIR__)); }
 ?>
 <nav class="navbar landing-navbar">
     <div class="container d-flex justify-content-between align-items-center">
-        <a href="/" class="navbar-brand d-flex align-items-center" style="gap: 12px; text-decoration: none;">
+        <a href="index.php" class="navbar-brand d-flex align-items-center" style="gap: 12px; text-decoration: none;">
             <img src="assets/images/logo/arohan-logo.jpeg" alt="Arohan Foundation Logo" class="brand-logo-img">
             <span class="brand-text" style="font-family: var(--font-heading); font-weight: 800; font-size: 22px; color: var(--text-dark);">Arohan Foundation</span>
         </a>

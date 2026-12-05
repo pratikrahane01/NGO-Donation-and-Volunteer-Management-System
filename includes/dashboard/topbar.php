@@ -69,7 +69,7 @@
         </div>
         
         <?php if ($_SESSION['role_id'] == 1 || ($_SESSION['role_id'] ?? '') == 2): ?>
-        <a href="../<?php echo ($role_id == 2) ? 'ngo/ngo' : 'admin/admin'; ?>_inquiries.php" class="action-btn" style="text-decoration: none; color: inherit;">
+        <a href="../<?php echo (($_SESSION['role_id'] ?? 0) == 2) ? 'ngo/ngo' : 'admin/admin'; ?>_inquiries.php" class="action-btn" style="text-decoration: none; color: inherit;">
             <i class="fas fa-envelope"></i>
         </a>
         <?php endif; ?>

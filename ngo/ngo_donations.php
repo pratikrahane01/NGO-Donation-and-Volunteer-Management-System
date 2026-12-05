@@ -198,7 +198,8 @@ if (isset($_GET['modal']) && ($_GET['modal'] ?? '') === 'donation_details') {
             <div class="modal-footer">
                 <button type="button" class="btn-secondary" data-modal-close="true">Close</button>
                 <?php if($don['pdf_path']): ?>
-                    <a href="<?php echo htmlspecialchars($don['pdf_path'] ?? ''); ?>" target="_blank" class="btn-primary" style="text-decoration: none;"><i class="fas fa-download"></i> Download Receipt</a>
+                    <?php $pdfHref = preg_match('#^(https?://|/)#i', $don['pdf_path']) ? $don['pdf_path'] : '../' . $don['pdf_path']; ?>
+                    <a href="<?php echo htmlspecialchars($pdfHref); ?>" target="_blank" class="btn-primary" style="text-decoration: none;"><i class="fas fa-download"></i> Download Receipt</a>
                 <?php endif; ?>
             </div>
         </div>
@@ -356,7 +357,8 @@ require_once __DIR__ . '/../includes/dashboard/layout_header.php';
                                                 <i class="fas fa-lock"></i>
                                             </button>
                                             <?php if($don['pdf_path']): ?>
-                                                <a href="<?php echo htmlspecialchars($don['pdf_path'] ?? ''); ?>" target="_blank" class="action-btn" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="Download Receipt">
+                                                <?php $pdfHref = preg_match('#^(https?://|/)#i', $don['pdf_path']) ? $don['pdf_path'] : '../' . $don['pdf_path']; ?>
+                                                <a href="<?php echo htmlspecialchars($pdfHref); ?>" target="_blank" class="action-btn" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; text-decoration: none;" title="Download Receipt">
                                                     <i class="fas fa-download"></i>
                                                 </a>
                                             <?php endif; ?>
